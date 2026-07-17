@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Yuli Tercinta 🌹</title>
+    <!-- Tailwind CSS untuk desain modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk tipografi premium romantis -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk ikon interaktif -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-primary: #800020; /* Deep Burgundy */
+            --color-accent: #D4AF37;  /* Metallic Gold */
+            --color-rose: #E31837;    /* Bright Rose Red */
+            --color-bg: #FDFBF7;      /* Ivory */
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--color-bg);
+            color: #2D2424;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-serif-lux {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Border emas lembut khas desain premium */
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.04);
+        }
+
+        /* Animasi mawar mengambang */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        .floating-ornament {
+            animation: floatGentle 4s ease-in-out infinite;
+        }
+
+        /* Gaya custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #800020;
+            border-radius: 4px;
+        }
+
+        /* Efek Denyut Lonceng/Tombol */
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+        }
+        .pulse-gold {
+            animation: pulseGold 2s infinite;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Canvas untuk hujan kelopak mawar -->
+    <canvas id="roseCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- Halaman Pembuka (Envelope) -->
+    <div id="envelope-gate" class="fixed inset-0 bg-[#1e0f12] z-50 flex flex-col items-center justify-center p-6 text-center transition-all duration-1000 ease-in-out">
+        <div class="max-w-md w-full bg-[#2a171b] p-8 rounded-2xl border border-[#d4af37]/30 shadow-2xl relative overflow-hidden">
+            <!-- Ornamen Sudut Emas Klasik -->
+            <div class="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-[#d4af37]/40 m-2 rounded-tl-lg"></div>
+            <div class="absolute top-0 right-0 w-12 h-12 border-t-2 border-r-2 border-[#d4af37]/40 m-2 rounded-tr-lg"></div>
+            <div class="absolute bottom-0 left-0 w-12 h-12 border-b-2 border-l-2 border-[#d4af37]/40 m-2 rounded-bl-lg"></div>
+            <div class="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-[#d4af37]/40 m-2 rounded-br-lg"></div>
+
+            <div class="text-6xl text-[#d4af37] mb-6 floating-ornament">
+                <i class="fa-solid fa-envelope-open-text animate-bounce"></i>
+            </div>
+            
+            <h1 class="font-serif-lux text-2xl text-white mb-2 tracking-wide">Hai, Ni Kadek Yuliantari ✨</h1>
+            <p class="text-gray-300 text-sm mb-8 italic">Ada surat hangat, alunan piano melodi indah, dan hadiah kecil buat kamu di dalam sini. Ketuk tombol di bawah ya!</p>
+            
+            <button onclick="unlockLoveWebsite()" class="pulse-gold relative inline-flex items-center justify-center p-0.5 mb-2 mr-2 overflow-hidden text-sm font-medium text-white rounded-full group bg-gradient-to-br from-red-700 to-amber-500 group-hover:from-red-700 group-hover:to-amber-500 hover:text-white focus:ring-4 focus:outline-none focus:ring-red-800">
+                <span class="relative px-8 py-3.5 transition-all ease-in duration-75 bg-[#2a171b] rounded-full group-hover:bg-opacity-0 text-base font-semibold tracking-wider">
+                    Buka Surat Dari Aku 🌹
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Konten Utama Website -->
+    <div id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
+        
+        <!-- Panel Kontrol Musik Interaktif Romantis -->
+        <div class="fixed bottom-6 left-6 z-50 bg-[#1e0f12]/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl border border-[#d4af37]/30 max-w-xs transition-all duration-300 hover:scale-105">
+            <p class="text-xs font-bold text-[#d4af37] uppercase tracking-wider mb-2 text-center">
+                <i class="fa-solid fa-music mr-1 animate-pulse"></i> River Flows In You - Yiruma
+            </p>
+            <div class="space-y-2">
+                <!-- Toggle Instrumen -->
+                <div class="flex items-center justify-between text-xs">
+                    <span>🎹 Piano Romantis</span>
+                    <button id="toggle-piano" onclick="toggleInstrument('piano')" class="bg-[#800020] px-2 py-0.5 rounded text-[10px] border border-[#d4af37]/30 font-semibold hover:bg-red-700">ON</button>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span>🎻 Biola Dawai</span>
+                    <button id="toggle-violin" onclick="toggleInstrument('violin')" class="bg-[#800020] px-2 py-0.5 rounded text-[10px] border border-[#d4af37]/30 font-semibold hover:bg-red-700">ON</button>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span>🎛️ Ambient Synth</span>
+                    <button id="toggle-keyboard" onclick="toggleInstrument('keyboard')" class="bg-[#800020] px-2 py-0.5 rounded text-[10px] border border-[#d4af37]/30 font-semibold hover:bg-red-700">ON</button>
+                </div>
+                <!-- Pengatur Aliran Kecepatan Lagu -->
+                <div class="pt-2 border-t border-gray-700 flex items-center justify-between text-xs">
+                    <span>Aliran Melodi:</span>
+                    <select id="tempo-select" onchange="changeTempo(this.value)" class="bg-[#2a171b] text-white text-[10px] p-1 rounded border border-[#d4af37]/20 outline-none">
+                        <option value="0.8">Sangat Romantis 🌹</option>
+                        <option value="1.0" selected>Mengalir Indah ✨</option>
+                        <option value="1.2">Sedikit Cepat 💫</option>
+                    </select>
+                </div>
+                <!-- Tombol Mute Global -->
+                <button onclick="toggleAudioGlobal()" class="w-full mt-2 bg-[#d4af37] text-[#1e0f12] text-xs py-1 rounded-lg font-bold hover:bg-yellow-500 transition-colors">
+                    <i id="audio-icon" class="fa-solid fa-volume-high mr-1"></i> Matikan Melodi
+                </button>
+            </div>
+        </div>
+
+        <!-- Header Utama -->
+        <header class="relative min-h-screen flex items-center justify-center overflow-hidden py-20 px-4">
+            <div class="absolute inset-0 bg-radial-gradient from-transparent to-[#FDFBF7] opacity-60 z-0"></div>
+            
+            <!-- Ornamen Lingkaran Emas Tipis di Belakang -->
+            <div class="absolute w-[300px] h-[300px] md:w-[480px] md:h-[480px] rounded-full border border-[#d4af37]/20 z-0 animate-[spin_100s_linear_infinite]"></div>
+            
+            <div class="relative z-10 text-center max-w-3xl mx-auto space-y-6">
+                <div class="text-5xl md:text-6xl text-[#800020] mb-2 floating-ornament">🌹</div>
+                <p class="font-romantic text-3xl md:text-4xl text-[#D4AF37] tracking-wider animate-pulse">Happy 23rd Birthday</p>
+                <h1 class="font-serif-lux text-5xl md:text-7xl font-bold tracking-tight text-[#800020] mt-2 leading-tight">
+                    Yuli
+                </h1>
+                <p class="text-gray-600 max-w-lg mx-auto font-light text-base md:text-lg italic px-4 leading-relaxed">
+                    "Selamat memasuki usia yang ke-23, sayang. Hari ini spesial banget buat kamu, dan aku seneng bisa menyambut tahun baru usiamu ini bareng-bareng."
+                </p>
+                <div class="pt-6">
+                    <a href="#kisah-cinta" class="text-sm font-semibold text-[#800020] hover:text-[#D4AF37] transition-all tracking-widest uppercase">
+                        Yuk, lihat cerita kita di bawah!<br>
+                        <i class="fa-solid fa-chevron-down mt-2 animate-bounce"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section Kisah Cinta -->
+        <section id="kisah-cinta" class="py-24 bg-white/70 backdrop-blur-md relative border-y border-[#d4af37]/10">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="font-romantic text-3xl text-[#D4AF37]">Bagaimana Semuanya Dimulai...</span>
+                    <h2 class="font-serif-lux text-3xl md:text-4xl font-bold text-[#800020] mt-2">Kisah Cinta Kita</h2>
+                    <div class="w-24 h-[1px] bg-[#D4AF37] mx-auto mt-4"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-stretch">
+                    <!-- Kartu Kejadian Desember 2025 -->
+                    <div class="bg-[#FDFBF7] p-8 rounded-2xl gold-border relative flex flex-col justify-between transition-all hover:shadow-lg">
+                        <div>
+                            <div class="absolute -top-5 left-8 bg-[#800020] text-white py-1 px-4 rounded-full text-xs font-semibold tracking-wider">
+                                Desember 2025
+                            </div>
+                            <h3 class="font-serif-lux text-xl font-bold text-[#800020] mt-2 mb-3">Awal Pertemuan & Perjuangan</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Inget nggak waktu pertama kali kita kenal di bulan Desember 2025? Waktu itu aku cuma sebatas tahu dan kenal biasa aja. Tapi di hati rasanya ada yang beda. Aku coba beraniin diri buat <span class="italic font-semibold">reach out</span> kamu lewat sosial media. Tapi perjuanganku nggak semulus itu... pesan-pesanku nggak langsung di-notice alias kecuekin begitu aja, hehe.
+                            </p>
+                        </div>
+                        <div class="text-[#D4AF37] text-right mt-4 text-xl"><i class="fa-solid fa-comments"></i></div>
+                    </div>
+
+                    <!-- Kartu Kejadian Mei 2026 -->
+                    <div class="bg-[#FDFBF7] p-8 rounded-2xl gold-border relative flex flex-col justify-between transition-all hover:shadow-lg">
+                        <div>
+                            <div class="absolute -top-5 left-8 bg-[#D4AF37] text-[#800020] py-1 px-4 rounded-full text-xs font-bold tracking-wider">
+                                17 Mei 2026
+                            </div>
+                            <h3 class="font-serif-lux text-xl font-bold text-[#800020] mt-2 mb-3">Akhirnya Kita Bersama!</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Tapi karena aku yakin kamu adalah perempuan yang sangat berharga dan <span class="italic font-semibold text-[#800020]">worth the fight</span>, aku pantang menyerah. Bermodalkan ketulusan dan segala macam <span class="italic font-medium">effort</span> yang bisa aku kasih, pelan-pelan dinding pertahanan kamu luluh juga di bulan Mei. Akhirnya, kita resmi memulai perjalanan komitmen bersama!
+                            </p>
+                        </div>
+                        <div class="text-[#800020] text-right mt-4 text-xl"><i class="fa-solid fa-heart"></i></div>
+                    </div>
+                </div>
+
+                <!-- Timer Hari Jadian -->
+                <div class="mt-16 bg-gradient-to-b from-[#800020] to-[#5a0016] text-white p-8 md:p-12 rounded-3xl text-center shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">🌹</div>
+                    
+                    <h3 class="font-serif-lux text-xl md:text-2xl font-bold mb-2">Waktu Bareng Kamunya</h3>
+                    <p class="text-xs md:text-sm text-amber-200/80 mb-6 tracking-widest uppercase">Kita Pacaran Sejak 17 Mei 2026</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10">
+                            <span id="days-count" class="block text-3xl md:text-4xl font-bold text-[#D4AF37]">00</span>
+                            <span class="text-xs uppercase tracking-wider text-gray-300">Hari</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10">
+                            <span id="hours-count" class="block text-3xl md:text-4xl font-bold text-[#D4AF37]">00</span>
+                            <span class="text-xs uppercase tracking-wider text-gray-300">Jam</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10">
+                            <span id="minutes-count" class="block text-3xl md:text-4xl font-bold text-[#D4AF37]">00</span>
+                            <span class="text-xs uppercase tracking-wider text-gray-300">Menit</span>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10">
+                            <span id="seconds-count" class="block text-3xl md:text-4xl font-bold text-[#D4AF37]">00</span>
+                            <span class="text-xs uppercase tracking-wider text-gray-300">Detik</span>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-6 text-sm italic text-gray-200 font-romantic text-2xl">
+                        "Setiap detik yang terlewati bersamamu adalah momen terbaikku..."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri Foto Polaroid -->
+        <section id="galeri-foto" class="py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="font-romantic text-3xl text-[#D4AF37]">The Beautiful Moments</span>
+                    <h2 class="font-serif-lux text-3xl md:text-4xl font-bold text-[#800020] mt-2">10 Potret Cantik Yuli</h2>
+                    <p class="text-gray-500 text-sm mt-2">Ketuk fotonya untuk memperbesar kenangan indah kita</p>
+                    <div class="w-24 h-[1px] bg-[#D4AF37] mx-auto mt-4"></div>
+                </div>
+
+                <!-- Grid Polaroid Mewah -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <!-- Foto 1 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 rotate-1 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Senyuman manis favoritku yang selalu bisa cerahin duniaku.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli1.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop'" alt="Yuli 1" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Beautiful Smile 🌹</p>
+                    </div>
+
+                    <!-- Foto 2 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 -rotate-2 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Tatapannya yang anggun dan selalu bikin salah tingkah.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli2.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=600&auto=format&fit=crop'" alt="Yuli 2" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">So Elegant ✨</p>
+                    </div>
+
+                    <!-- Foto 3 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 rotate-2 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Lagi cemberut gemes aja tetap kelihatan cantik banget.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli3.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&auto=format&fit=crop'" alt="Yuli 3" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Cute Expression 🤍</p>
+                    </div>
+
+                    <!-- Foto 4 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 -rotate-1 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Momen paling santai waktu kita nikmatin waktu berdua.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli4.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=600&auto=format&fit=crop'" alt="Yuli 4" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Day Out 🥤</p>
+                    </div>
+
+                    <!-- Foto 5 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 rotate-3 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Matamu yang selalu menceritakan banyak ketulusan.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli5.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop'" alt="Yuli 5" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Those Eyes 👀</p>
+                    </div>
+
+                    <!-- Foto 6 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 -rotate-2 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Senja tercantik itu pas dapet pemandangan wajahmu.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli6.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=600&auto=format&fit=crop'" alt="Yuli 6" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Golden Hour 🌅</p>
+                    </div>
+
+                    <!-- Foto 7 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 rotate-1 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Gaya candid tercantik yang nggak bosan buat dilihat.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli7.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop'" alt="Yuli 7" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Candid Moment 📸</p>
+                    </div>
+
+                    <!-- Foto 8 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 -rotate-1 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Ketawamu itu duniaku, penenang di saat semuanya terasa berat.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli8.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop'" alt="Yuli 8" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Laughter ❤️</p>
+                    </div>
+
+                    <!-- Foto 9 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 rotate-2 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Gaya elegan Yuli yang selalu bikin aku bangga memilikimu.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli9.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?q=80&w=600&auto=format&fit=crop'" alt="Yuli 9" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">Simply Gorgeous 🌟</p>
+                    </div>
+
+                    <!-- Foto 10 -->
+                    <div class="bg-white p-4 shadow-md rounded-lg border border-gray-100 -rotate-3 hover:rotate-0 hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" onclick="openPhotoModal(this, 'Selamanya akan jadi perempuan tercantik nomor satu di duniaku.')">
+                        <div class="h-48 bg-gray-100 overflow-hidden mb-3 rounded-md">
+                            <img src="yuli10.jpeg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&auto=format&fit=crop'" alt="Yuli 10" class="w-full h-full object-cover">
+                        </div>
+                        <p class="font-romantic text-center text-lg text-[#800020]">My Whole World 🌏</p>
+                    </div>
+                </div>
+
+                <!-- Petunjuk untuk Github Pages -->
+                <div class="mt-8 text-center text-xs text-gray-400 italic">
+                    *Tip: Untuk mengganti foto di atas secara permanen di GitHub, simpan fotomu dengan nama 'yuli1.jpeg' hingga 'yuli10.jpeg' dalam satu folder dengan file ini!
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Doa & Harapan -->
+        <section id="harapan-doa" class="py-24 bg-[#800020] text-white relative overflow-hidden">
+            <!-- Ornamen Emas Melingkar Klasik -->
+            <div class="absolute -left-16 -top-16 w-48 h-48 rounded-full border border-[#D4AF37]/20"></div>
+            <div class="absolute -right-16 -bottom-16 w-48 h-48 rounded-full border border-[#D4AF37]/20"></div>
+
+            <div class="max-w-3xl mx-auto px-6 text-center space-y-8 relative z-10">
+                <div class="text-4xl text-[#D4AF37] floating-ornament">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h2 class="font-serif-lux text-3xl md:text-4xl font-bold tracking-wide">
+                    Harapanku Untuk Yuli ✨
+                </h2>
+                <div class="w-20 h-[1px] bg-[#D4AF37] mx-auto"></div>
+                
+                <div class="space-y-6 text-base md:text-lg text-gray-200 leading-relaxed font-light text-justify md:text-center">
+                    <p>
+                        Selamat ulang tahun yang ke-23 ya, Yuli. Di umur baru kamu ini, doa aku sederhana tapi tulus dari dalam lubuk hati: aku pengen kamu selalu didekatkan sama hal-hal baik, kesehatan yang prima, kebahagiaan sejati, dan ketenangan hati di setiap harinya. Semoga senyuman manis kamu terus terpancar tanpa ada beban yang mengganggu pikiranmu.
+                    </p>
+                    <p>
+                        Apapun mimpi-mimpi besar, karier, dan rencana masa depan yang lagi kamu bangun, semoga jalannya dilancarkan tanpa ada rintangan yang berarti. Aku tahu kamu adalah perempuan yang luar biasa kuat dan mandiri, tapi ingat ya... kalau sewaktu-waktu kamu ngerasa capek atau butuh sandaran, jangan pernah merasa sendirian.
+                    </p>
+                    <p>
+                        Aku bakal selalu di sini buat kamu. Siap jadi pendengar yang baik, tempat bersandar, sekaligus <span class="italic font-medium text-[#D4AF37]">support system</span> nomor satu kamu kapan pun kamu butuh. Terima kasih banyak ya sudah hadir dan memberi warna paling indah di hidup aku. Selamat ulang tahun, kesayanganku!
+                    </p>
+                </div>
+
+                <div class="pt-8">
+                    <span class="font-romantic text-4xl text-[#D4AF37]">With love, Pacarmu ❤️</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Mewah -->
+        <footer class="py-12 bg-[#12080a] text-center border-t border-[#d4af37]/10">
+            <p class="text-xs text-gray-500 tracking-wider">
+                &copy; 2026. Dibuat dengan segenap rasa sayang khusus untuk Ni Kadek Yuliantari (Yuli).
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Modal Polaroid zoom -->
+    <div id="photoModal" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col items-center justify-center p-4 transition-opacity duration-300" onclick="closePhotoModal()">
+        <button class="absolute top-6 right-6 text-white text-3xl hover:text-[#D4AF37] transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-3xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="modalImg" class="max-h-[75vh] rounded-xl shadow-2xl object-contain gold-border" src="" alt="Zoomed Photo">
+            <p id="modalCaption" class="text-white mt-6 font-romantic text-2xl text-center text-amber-200 px-4"></p>
+        </div>
+    </div>
+
+    <script>
+        // Data Hari Jadian: 17 Mei 2026
+        const anniversaryDate = new Date('2026-05-17T00:00:00');
+
+        // State Global untuk Synthesizer
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let isGlobalMuted = false;
+        let currentTempo = 1.0; // Mulai dengan tempo mengalir indah
+        let schedulerTimer = null;
+
+        // Kontrol Volume / Status Mute untuk Tiap Instrumen
+        const instruments = {
+            piano: { enabled: true, gain: 0.14 },
+            violin: { enabled: true, gain: 0.05 },
+            keyboard: { enabled: true, gain: 0.06 }
+        };
+
+        // Frekuensi Nada Musik standar (Hz) untuk melodi & arpeggio Yiruma
+        const noteFreqs = {
+            // Bass & Mid Arpeggio (Tangan Kiri)
+            'F#2': 92.50, 'C#3': 138.59, 'F#3': 185.00, 'A3': 220.00, 'C#4': 277.18, 'F#4': 369.99,
+            'D2': 73.42, 'A2': 110.00, 'D3': 146.83, 'D4': 293.66,
+            'E2': 82.41, 'B2': 123.47, 'E3': 164.81, 'G#3': 207.65, 'B3': 246.94, 'E4': 329.63,
+            'A4': 440.00, 'G#4': 415.30, 'B4': 493.88,
+            // Melodi Utama (Tangan Kanan)
+            'C#5': 554.37, 'D5': 587.33, 'E5': 659.25, 'F#5': 739.99, 'G#5': 830.61, 'A5': 880.00, 'B5': 987.77
+        };
+
+        // Membuat grid barisan nada 4 bar (64 langkah 1/16 ketuk) agar persis lagu aslinya
+        const melodySequence = {}; 
+        const leftHandSequence = {}; 
+
+        // --- BAR 1 (F# minor) ---
+        melodySequence[0] = { note: 'A5', dur: 2 };
+        melodySequence[2] = { note: 'G#5', dur: 1 };
+        melodySequence[3] = { note: 'A5', dur: 1 };
+        melodySequence[4] = { note: 'G#5', dur: 1 };
+        melodySequence[5] = { note: 'A5', dur: 1 };
+        melodySequence[6] = { note: 'E5', dur: 1 };
+        melodySequence[7] = { note: 'A5', dur: 6 };
+        melodySequence[13] = { note: 'D5', dur: 3 };
+
+        leftHandSequence[0] = { note: 'F#2', dur: 2 };
+        leftHandSequence[2] = { note: 'C#3', dur: 2 };
+        leftHandSequence[4] = { note: 'F#3', dur: 2 };
+        leftHandSequence[6] = { note: 'A3', dur: 2 };
+        leftHandSequence[8] = { note: 'C#4', dur: 2 };
+        leftHandSequence[10] = { note: 'F#4', dur: 2 };
+        leftHandSequence[12] = { note: 'C#4', dur: 2 };
+        leftHandSequence[14] = { note: 'A3', dur: 2 };
+
+        // --- BAR 2 (D Major) ---
+        melodySequence[16] = { note: 'D5', dur: 2 };
+        melodySequence[18] = { note: 'C#5', dur: 1 };
+        melodySequence[19] = { note: 'D5', dur: 1 };
+        melodySequence[20] = { note: 'C#5', dur: 1 };
+        melodySequence[21] = { note: 'D5', dur: 1 };
+        melodySequence[22] = { note: 'A4', dur: 1 };
+        melodySequence[23] = { note: 'D5', dur: 6 };
+        melodySequence[29] = { note: 'C#5', dur: 3 };
+
+        leftHandSequence[16] = { note: 'D2', dur: 2 };
+        leftHandSequence[18] = { note: 'A2', dur: 2 };
+        leftHandSequence[20] = { note: 'D3', dur: 2 };
+        leftHandSequence[22] = { note: 'F#3', dur: 2 };
+        leftHandSequence[24] = { note: 'A3', dur: 2 };
+        leftHandSequence[26] = { note: 'D4', dur: 2 };
+        leftHandSequence[28] = { note: 'A3', dur: 2 };
+        leftHandSequence[30] = { note: 'F#3', dur: 2 };
+
+        // --- BAR 3 (A Major) ---
+        melodySequence[32] = { note: 'C#5', dur: 2 };
+        melodySequence[34] = { note: 'B4', dur: 1 };
+        melodySequence[35] = { note: 'C#5', dur: 1 };
+        melodySequence[36] = { note: 'B4', dur: 1 };
+        melodySequence[37] = { note: 'C#5', dur: 1 };
+        melodySequence[38] = { note: 'A4', dur: 1 };
+        melodySequence[39] = { note: 'C#5', dur: 6 };
+        melodySequence[45] = { note: 'B4', dur: 3 };
+
+        leftHandSequence[32] = { note: 'A2', dur: 2 };
+        leftHandSequence[34] = { note: 'E3', dur: 2 };
+        leftHandSequence[36] = { note: 'A3', dur: 2 };
+        leftHandSequence[38] = { note: 'C#4', dur: 2 };
+        leftHandSequence[40] = { note: 'E4', dur: 2 };
+        leftHandSequence[42] = { note: 'A4', dur: 2 };
+        leftHandSequence[44] = { note: 'E4', dur: 2 };
+        leftHandSequence[46] = { note: 'C#4', dur: 2 };
+
+        // --- BAR 4 (E Major) ---
+        melodySequence[48] = { note: 'B4', dur: 2 };
+        melodySequence[50] = { note: 'A4', dur: 1 };
+        melodySequence[51] = { note: 'B4', dur: 1 };
+        melodySequence[52] = { note: 'A4', dur: 1 };
+        melodySequence[53] = { note: 'B4', dur: 1 };
+        melodySequence[54] = { note: 'E4', dur: 1 };
+        melodySequence[55] = { note: 'B4', dur: 6 };
+        melodySequence[61] = { note: 'A5', dur: 3 };
+
+        leftHandSequence[48] = { note: 'E2', dur: 2 };
+        leftHandSequence[50] = { note: 'B2', dur: 2 };
+        leftHandSequence[52] = { note: 'E3', dur: 2 };
+        leftHandSequence[54] = { note: 'G#3', dur: 2 };
+        leftHandSequence[56] = { note: 'B3', dur: 2 };
+        leftHandSequence[58] = { note: 'E4', dur: 2 };
+        leftHandSequence[60] = { note: 'B3', dur: 2 };
+        leftHandSequence[62] = { note: 'G#3', dur: 2 };
+
+        function unlockLoveWebsite() {
+            const gate = document.getElementById('envelope-gate');
+            const main = document.getElementById('main-content');
+            
+            gate.style.opacity = '0';
+            setTimeout(() => {
+                gate.style.display = 'none';
+                main.style.display = 'block';
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                }, 50);
+                
+                // Mulai Inisialisasi Synthesizer Audio Orkestra yang Romantis!
+                initOrchestra();
+            }, 1000);
+        }
+
+        function initOrchestra() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            isAudioPlaying = true;
+            playOrchestraSequence();
+        }
+
+        let currentStep = 0;
+        let stepDuration = 0.165; // Durasi per 1/16 ketukan (~90 BPM agar romantis mengalir)
+        let nextStepTime = 0.0;
+
+        function playOrchestraSequence() {
+            if (!isAudioPlaying || isGlobalMuted) return;
+
+            const now = audioCtx.currentTime;
+            
+            if (nextStepTime < now) {
+                nextStepTime = now + 0.05;
+            }
+
+            // Menjadwalkan nada sedikit lebih awal untuk menjaga akurasi tempo (look-ahead)
+            while (nextStepTime < now + 0.1) {
+                const stepTime = nextStepTime;
+                
+                // 1. Jalankan Melodi Utama Tangan Kanan (Piano / Violin)
+                if (melodySequence[currentStep]) {
+                    const melodyNote = melodySequence[currentStep];
+                    const freq = noteFreqs[melodyNote.note];
+                    const duration = melodyNote.dur * stepDuration / currentTempo;
+                    
+                    if (instruments.piano.enabled) {
+                        playPiano(freq, stepTime, duration, 1.2); // Melodi utama piano lebih nyaring
+                    }
+                    if (instruments.violin.enabled) {
+                        playViolin(freq * 0.5, stepTime, duration * 1.6); // Biola mengalun lembut 1 oktaf di bawah melodi
+                    }
+                }
+
+                // 2. Jalankan Iringan Arpeggio Tangan Kiri (Piano Bass / Keyboard Synth)
+                if (leftHandSequence[currentStep]) {
+                    const lhNote = leftHandSequence[currentStep];
+                    const freq = noteFreqs[lhNote.note];
+                    const duration = lhNote.dur * stepDuration / currentTempo;
+
+                    if (instruments.piano.enabled) {
+                        playPiano(freq, stepTime, duration, 0.6); // Iringan arpeggio lebih lembut
+                    }
+                    if (instruments.keyboard.enabled) {
+                        playKeyboardPad(freq, stepTime, duration * 2.5); // Pad synthesizer melayang hangat
+                    }
+                }
+
+                // Naikkan langkah sequence (Looping kembali ke 0 setelah langkah ke-63)
+                currentStep = (currentStep + 1) % 64;
+                nextStepTime += stepDuration / currentTempo;
+            }
+
+            schedulerTimer = setTimeout(playOrchestraSequence, 40);
+        }
+
+        // Generator Suara Piano Lembut & Indah (Warm sine-triangle mix)
+        function playPiano(freq, startTime, duration, volMult = 1.0) {
+            if (!freq) return;
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, startTime);
+
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq * 2, startTime); // Menambah harmoni nada atas (overtone) yang indah
+
+            // ADSR Romantis (Slightly slower attack & lingering fade out)
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(instruments.piano.gain * volMult, startTime + 0.015);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration + 0.7);
+
+            osc1.connect(gainNode);
+            osc2.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc1.start(startTime);
+            osc2.start(startTime);
+
+            osc1.stop(startTime + duration + 1.0);
+            osc2.stop(startTime + duration + 1.0);
+        }
+
+        // Generator Suara Dawai Biola Romantis (Vibrato LFO & Filtered sawtooth)
+        function playViolin(freq, startTime, duration) {
+            if (!freq) return;
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filterNode = audioCtx.createBiquadFilter();
+            
+            // LFO untuk getaran Vibrato romantis yang perlahan (5.5 Hz)
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.setValueAtTime(5.5, startTime);
+            lfoGain.gain.setValueAtTime(3, startTime);
+
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            filterNode.type = 'lowpass';
+            filterNode.frequency.setValueAtTime(1000, startTime);
+
+            // Entry yang perlahan penuh rasa cinta
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(instruments.violin.gain, startTime + 0.25);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration + 0.6);
+
+            osc.connect(filterNode);
+            filterNode.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            lfo.start(startTime);
+            osc.start(startTime);
+
+            lfo.stop(startTime + duration + 1.0);
+            osc.stop(startTime + duration + 1.0);
+        }
+
+        // Generator Suara Pad Keyboard Melayang (Super warm background sound)
+        function playKeyboardPad(freq, startTime, duration) {
+            if (!freq) return;
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(instruments.keyboard.gain, startTime + 0.5);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 1.5);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration + 2.0);
+        }
+
+        function toggleInstrument(name) {
+            instruments[name].enabled = !instruments[name].enabled;
+            const btn = document.getElementById(`toggle-${name}`);
+            if (instruments[name].enabled) {
+                btn.className = "bg-[#800020] px-2 py-0.5 rounded text-[10px] border border-[#d4af37]/30 font-semibold hover:bg-red-700";
+                btn.innerText = "ON";
+            } else {
+                btn.className = "bg-gray-800 px-2 py-0.5 rounded text-[10px] border border-gray-600 font-semibold hover:bg-gray-700 text-gray-400";
+                btn.innerText = "OFF";
+            }
+        }
+
+        function changeTempo(val) {
+            currentTempo = parseFloat(val);
+        }
+
+        function toggleAudioGlobal() {
+            isGlobalMuted = !isGlobalMuted;
+            const icon = document.getElementById('audio-icon');
+            if (isGlobalMuted) {
+                icon.className = "fa-solid fa-volume-xmark mr-1";
+                if (schedulerTimer) clearTimeout(schedulerTimer);
+            } else {
+                icon.className = "fa-solid fa-volume-high mr-1";
+                if (audioCtx) {
+                    playOrchestraSequence();
+                }
+            }
+        }
+
+        function updateCounter() {
+            const now = new Date();
+            const diffTime = now - anniversaryDate;
+            
+            const days = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diffTime % (1000 * 60)) / 1000);
+            
+            document.getElementById('days-count').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours-count').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes-count').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds-count').innerText = String(seconds).padStart(2, '0');
+        }
+        
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        const canvas = document.getElementById('roseCanvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        const maxPetals = 45;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 8 + 6;
+                this.speedX = Math.random() * 1.5 - 0.5;
+                this.speedY = Math.random() * 1.3 + 1;
+                this.opacity = Math.random() * 0.5 + 0.4;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 2 - 1;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                
+                // Kelopak mawar merah elegan
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(128, 0, 32, ${this.opacity})`;
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-this.size, -this.size, 0, -this.size * 2);
+                ctx.quadraticCurveTo(this.size, -this.size, 0, 0);
+                ctx.fill();
+                
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(100, 0, 20, ${this.opacity + 0.2})`;
+                ctx.lineWidth = 0.5;
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(-this.size, -this.size, 0, -this.size * 2);
+                ctx.quadraticCurveTo(this.size, -this.size, 0, 0);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += Math.sin(this.y / 30) * 0.5 + this.speedX;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                    this.opacity = Math.random() * 0.5 + 0.4;
+                }
+            }
+        }
+
+        function initPetals() {
+            for (let i = 0; i < maxPetals; i++) {
+                petals.push(new Petal());
+            }
+        }
+
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(petal => {
+                petal.update();
+                petal.draw();
+            });
+            requestAnimationFrame(animatePetals);
+        }
+
+        initPetals();
+        animatePetals();
+
+        function openPhotoModal(cardElement, captionText) {
+            const imgSrc = cardElement.querySelector('img').src;
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalCaption').innerText = captionText;
+            
+            const modal = document.getElementById('photoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById('photoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
